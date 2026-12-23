@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first index is zero, and the first five successors are verified directly by the printed examples.",
+      "clause": "sequence",
+      "conclusion": "The target asks for existence of the guarded sequence together with the specified cube-root asymptotic.",
+      "definitions": "The candidate is a total map on natural indices with values in the natural numbers.",
+      "dependencies": "The candidate uses the source recurrence and an explicit bound preventing any lookahead at each step.",
+      "hypotheses": "All its indices satisfy the initial value, the availability restriction and the recurrence in the same witness.",
+      "nonvacuity": "The independent ten-thousand-step replay shows meaningful finite prefixes but supplies no total witness.",
+      "quantifiers": "One natural-valued sequence is quantified for the entire construction and its limiting claim.",
+      "scope_and_credit": "Rok Cestnik gave the sequence and the conjectural asymptotic on lines five and eight of the pinned entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the absolute difference is zero and the next value is one.",
+      "clause": "initial",
+      "conclusion": "The first element is zero, as stated in the fixed sequence definition.",
+      "definitions": "The seed term is the natural number zero at index zero.",
+      "dependencies": "The normalization uses exactly the one starting term shown in the definition and both program examples.",
+      "hypotheses": "This initial value needs no earlier term or additional parameter.",
+      "nonvacuity": "The published table begins with the pair of index zero and value zero.",
+      "quantifiers": "The equality at zero is imposed once on the same sequence as the universal step conditions.",
+      "scope_and_credit": "The zero seed is the opening datum of Cestnik’s A364197 recurrence in line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the two arguments are three and four, so the distance is one even though ordinary subtraction would truncate.",
+      "clause": "distance",
+      "conclusion": "The resulting distance is the candidate earlier index in both the recurrence and the source examples.",
+      "definitions": "Natural distance gives the absolute difference of the current index and the squared current term.",
+      "dependencies": "The equality of natural distance with absolute difference is the standard semantic interpretation in the Mathlib definition.",
+      "hypotheses": "Both arguments are natural numbers, and predecessor availability is stated separately.",
+      "nonvacuity": "The worked transition to index four independently checks the branch with the squared value larger than the index.",
+      "quantifiers": "The predecessor expression is evaluated at every current natural index via the same sequence.",
+      "scope_and_credit": "The absolute difference, including its use in the fourth example, follows the pinned Cestnik entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the predecessor one is admissible, and index zero with predecessor zero is admissible as well.",
+      "clause": "available",
+      "conclusion": "The bound excludes an out-of-range or forward lookup, unlike a list function that uses a default on failure.",
+      "definitions": "Availability means the predecessor lies between the start and the latest already constructed term.",
+      "dependencies": "The separate OM Agents reduction takes the equivalent square bound as a hypothesis; its finite observations do not remove this obligation.",
+      "hypotheses": "A sequential computation has constructed indices through the current index when it checks the next term.",
+      "nonvacuity": "The first ten thousand transitions satisfy the guard in the independently reproduced table.",
+      "quantifiers": "The guard is required for every natural index of the same proposed infinite sequence.",
+      "scope_and_credit": "The source programs perform already available lookups and the proposed guarded interpretation keeps that intent explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two distinct routes at current indices two and three both use predecessor one and yield value two.",
+      "clause": "step",
+      "conclusion": "The recurrence agrees exactly with line five and with all five worked transitions.",
+      "definitions": "The successor is one plus the value at the absolute-difference predecessor.",
+      "dependencies": "The step uses the square of the current term, the absolute-distance predecessor, and the previous value at that index.",
+      "hypotheses": "This equation is paired with the availability guard so the referenced value has already been defined.",
+      "nonvacuity": "The independently replayed prefix gives a concrete nonempty range on which each lookup and update is defined.",
+      "quantifiers": "The equality at the next term is imposed for every current natural index.",
+      "scope_and_credit": "The rule and its first five instances are from the fixed Cestnik edition, independently reproduced here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the scale is the cube root of three, which differs from three times the cube root of one.",
+      "clause": "ratio",
+      "conclusion": "The target normalizes by precisely the scale in the conjecture, including the factor three inside the exponent.",
+      "definitions": "The denominator is the real cube root of three times the index, represented by real power one third.",
+      "dependencies": "The real cast and real exponent preserve the intended positive real normalization without natural truncation.",
+      "hypotheses": "For every positive index the denominator is positive. The value at zero does not affect an eventual limit.",
+      "nonvacuity": "Every positive natural index gives a well-defined normalized value for the specified limit.",
+      "quantifiers": "At each natural index the same sequence supplies the numerator of the normalized ratio.",
+      "scope_and_credit": "The cube-root scale is stated by Cestnik on line eight, and the companion entry records only first occurrences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value of the quotient at index zero is irrelevant to convergence at infinity.",
+      "clause": "limit",
+      "conclusion": "The conclusion is the exact conjectural leading scale for the terms themselves.",
+      "definitions": "The limit of the normalized real ratio is one, which expresses the source asymptotic equivalence.",
+      "dependencies": "The related record sequence and the conditional Open Math Agents reduction do not establish full discrete convergence.",
+      "hypotheses": "The asymptotic is considered together with the total guarded recurrence and not on selected record indices alone.",
+      "nonvacuity": "The acquired finite table checks the recurrence on its represented range but supplies no proof of this limit.",
+      "quantifiers": "The convergence is as the natural index tends to infinity with the same sequence witness fixed.",
+      "scope_and_credit": "The claim is credited to Rok Cestnik as an open conjecture in the fixed A364197 edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "14f8cdb03eae9b7a24c9c29c44ab0ec92d0ceebdf92833e26faa803a673fde57",
+  "repository": "lean4human/L4H-20261223-180548-4C7C-CestnikAbsoluteDifferenceRecurrenceCubeRootGrowth",
+  "reviewer_operation": "site-review-gLIiIxi_bo5htk_lt99cgjekI_yoPCZ1u3S0Hsv10yo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen proposition states the exact natural seed and guarded absolute-difference update at every index of one total sequence, then asks for its normalized cube-root limit. This keeps both the definition’s sequential meaning and the conjectural scale from lines five and eight. The finite table and companion records do not replace the general limit.",
+  "source_digest": "d46caa6879f537d661d5c1051c2c2d2b5eae0b9dd8319177657180b1f6ff67ea",
+  "target_id": "proposition"
+}

@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-180548-4C7C-CestnikAbsoluteDifferenceRecurrenceCubeRootGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "773f39c38b7d9df5f5ac871c69cb1ff07b06eb5d22f3d3be3036ef356ffb3220",
+      "source": {
+        "revision": "a852390d55975da00c25cff6fccb09eab4b10ab4",
+        "path": "README.md",
+        "sha256": "d46caa6879f537d661d5c1051c2c2d2b5eae0b9dd8319177657180b1f6ff67ea",
+        "authors": [
+          "Rok Cestnik"
+        ],
+        "locator": "Rok Cestnik, OEIS A364197, revision thirty, lines five and eight, absolute difference recurrence and cube root conjecture.",
+        "prior_credit": "Rok Cestnik proposed the conjecture in A364197 and confirmed the intended index in the revision history. Michael De Vlieger supplied the extended table. Interne52105110 formulated the sequence with a default for unavailable indices in Open Math Agents. Qwert-ly proposed a conditional reduction for that version using valid lookups and sparse record jumps."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start with $a(0)=0$. Given $a(0),\\ldots,a(n)$, set $j_n=|n-a(n)^2|$. If $j_n\\le n$, put $a(n+1)=a(j_n)+1$. Otherwise the construction stops.\n\nDoes the process continue for every nonnegative integer $n$, with\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{\\sqrt[3]{3n}}=1?$$\nFor example, $a(3)=2$ gives $j_3=|3-4|=1$, so $a(4)=a(1)+1=2$.",
+          "title": "Cube root growth in Cestnik’s recurrence with an absolute difference",
+          "value": "The question tests whether every lookup succeeds and whether the terms themselves follow the proposed cube root law. The companion sequence records only first visits."
+        },
+        "zh": {
+          "statement": "令 $a(0)=0$。已知 $a(0),\\ldots,a(n)$ 后，计算 $j_n=|n-a(n)^2|$。若 $j_n\\le n$，令 $a(n+1)=a(j_n)+1$。若 $j_n>n$，则构造停止。\n\n这个过程是否能对每个非负整数 $n$ 继续下去，并且满足\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{\\sqrt[3]{3n}}=1?$$\n例如，$a(3)=2$ 给出 $j_3=|3-4|=1$，因此 $a(4)=a(1)+1=2$。",
+          "title": "Cestnik 的绝对差递推能否一直继续并按立方根规律增长？",
+          "value": "这道题既要判断每次查找能否成功，也要判断数列本身是否服从立方根增长规律。配套数列只记录各值首次出现的位置。"
+        }
+      }
+    }
+  }
 }

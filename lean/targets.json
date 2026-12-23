@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "773f39c38b7d9df5f5ac871c69cb1ff07b06eb5d22f3d3be3036ef356ffb3220",
-      "source": {
-        "revision": "a852390d55975da00c25cff6fccb09eab4b10ab4",
-        "path": "README.md",
-        "sha256": "d46caa6879f537d661d5c1051c2c2d2b5eae0b9dd8319177657180b1f6ff67ea",
-        "authors": [
-          "Rok Cestnik"
-        ],
-        "locator": "Rok Cestnik, OEIS A364197, revision thirty, lines five and eight, absolute difference recurrence and cube root conjecture.",
-        "prior_credit": "Rok Cestnik proposed the conjecture in A364197 and confirmed the intended index in the revision history. Michael De Vlieger supplied the extended table. Interne52105110 formulated the sequence with a default for unavailable indices in Open Math Agents. Qwert-ly proposed a conditional reduction for that version using valid lookups and sparse record jumps."
-      },
       "reading": {
         "en": {
           "statement": "Start with $a(0)=0$. Given $a(0),\\ldots,a(n)$, set $j_n=|n-a(n)^2|$. If $j_n\\le n$, put $a(n+1)=a(j_n)+1$. Otherwise the construction stops.\n\nDoes the process continue for every nonnegative integer $n$, with\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{\\sqrt[3]{3n}}=1?$$\nFor example, $a(3)=2$ gives $j_3=|3-4|=1$, so $a(4)=a(1)+1=2$.",
@@ -35,7 +23,43 @@
           "title": "Cestnik 的绝对差递推能否一直继续并按立方根规律增长？",
           "value": "这道题既要判断每次查找能否成功，也要判断数列本身是否服从立方根增长规律。配套数列只记录各值首次出现的位置。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The square may exceed the index. Its distance from the index may equal the index, in which case the last known term is still accessible. The ratio at zero is irrelevant to the limit.",
+        "correspondence": {
+          "conclusion": "There is such an infinite sequence and its ratio to the specified cube root tends to one.",
+          "correspondence": "Nat.dist is the absolute difference in both orders. The universal bound guarantees a lookup in the already constructed prefix. The recurrence determines the next term uniquely there. Both validity and convergence belong to the conclusion. The exponent is one third in the real numbers. The square may exceed the index. Its distance from the index may equal the index, in which case the last known term is still accessible. The ratio at zero is irrelevant to the limit.",
+          "definitions": "The terms and indices are nonnegative integers. The distance is taken after squaring the current term. The ratio is considered for positive indices.",
+          "hypotheses": "A nonnegative integer sequence starting at zero is sought, with both the distance bound and the recurrence at every index.",
+          "reviewer": "site-review-gLIiIxi_bo5htk_lt99cgjekI_yoPCZ1u3S0Hsv10yo",
+          "scope": "The square may exceed the index. Its distance from the index may equal the index, in which case the last known term is still accessible. The ratio at zero is irrelevant to the limit.",
+          "source_statement": "Start with $a(0)=0$. Given $a(0),\\ldots,a(n)$, set $j_n=|n-a(n)^2|$. If $j_n\\le n$, put $a(n+1)=a(j_n)+1$. Otherwise the construction stops.\n\nDoes the process continue for every nonnegative integer $n$, with\n$$\\lim_{n\\to\\infty}\\frac{a(n)}{\\sqrt[3]{3n}}=1?$$\nFor example, $a(3)=2$ gives $j_3=|3-4|=1$, so $a(4)=a(1)+1=2$."
+        },
+        "dependencies": "Natural distance, real powers, and sequence limits.",
+        "domains": "The terms and indices are nonnegative integers. The distance is taken after squaring the current term. The ratio is considered for positive indices.",
+        "evidence": {
+          "audit_sha256": "d8208e73a7e6188cc5a2556113eb366fe0bfa935d9ceb4a29fdc8d0fcdadd342",
+          "owner_pull_request": 1,
+          "proposal_sha256": "14f8cdb03eae9b7a24c9c29c44ab0ec92d0ceebdf92833e26faa803a673fde57"
+        },
+        "nonvacuity": "The first six terms are zero, one, one, two, two and one. At index three the absolute difference is one. Subtraction truncated to zero would give the wrong next term.",
+        "preparer": "site-publication-a852390d55975da00c25cff6fccb09eab4b10ab4",
+        "reviewer": "site-review-gLIiIxi_bo5htk_lt99cgjekI_yoPCZ1u3S0Hsv10yo",
+        "source_sha256": "d46caa6879f537d661d5c1051c2c2d2b5eae0b9dd8319177657180b1f6ff67ea",
+        "target_digest": "773f39c38b7d9df5f5ac871c69cb1ff07b06eb5d22f3d3be3036ef356ffb3220"
+      },
+      "source": {
+        "authors": [
+          "Rok Cestnik"
+        ],
+        "locator": "Rok Cestnik, OEIS A364197, revision thirty, lines five and eight, absolute difference recurrence and cube root conjecture.",
+        "path": "README.md",
+        "prior_credit": "Rok Cestnik proposed the conjecture in A364197 and confirmed the intended index in the revision history. Michael De Vlieger supplied the extended table. Interne52105110 formulated the sequence with a default for unavailable indices in Open Math Agents. Qwert-ly proposed a conditional reduction for that version using valid lookups and sparse record jumps.",
+        "revision": "a852390d55975da00c25cff6fccb09eab4b10ab4",
+        "sha256": "d46caa6879f537d661d5c1051c2c2d2b5eae0b9dd8319177657180b1f6ff67ea"
+      },
+      "state": "ready",
+      "target_digest": "773f39c38b7d9df5f5ac871c69cb1ff07b06eb5d22f3d3be3036ef356ffb3220"
     }
   }
 }
